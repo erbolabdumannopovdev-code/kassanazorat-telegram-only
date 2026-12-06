@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: kassanazorat-backend
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_MODE
+        value: production
+      - key: PORT
+        value: "8000"
+      - key: CORS_ORIGINS
+        value: https://kassanazorat-web.onrender.com
+      - key: EMAIL_PROVIDER
+        value: console
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_SECRET_KEY
+        sync: false
+      - key: DEVICE_HMAC_SECRET
+        sync: false
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_ADMIN_CHAT_ID
+        sync: false
+      - key: EMAIL_API_KEY
+        sync: false
+      - key: OWNER_EMAIL
+        sync: false
+      - key: PROMO_SEED_CODE
+        sync: false
+
+  - type: web
+    name: kassanazorat-web
+    runtime: node
+    rootDir: frontend-next
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm run start -- -p $PORT
+    envVars:
+      - key: NEXT_PUBLIC_API_URL
+        value: https://kassanazorat-backend.onrender.com

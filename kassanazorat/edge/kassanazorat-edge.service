@@ -1,0 +1,17 @@
+[Unit]
+Description=KassaNazorat Edge AI Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kassanazorat
+WorkingDirectory=/opt/kassanazorat
+Environment="EDGE_DEVICE_ID=edge-tashkent-01"
+Environment="EDGE_DEVICE_SECRET=replace-with-real-secret"
+ExecStart=/opt/kassanazorat/.venv-edge/bin/python3 -m edge.runner --config /opt/kassanazorat/edge/config.yaml
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

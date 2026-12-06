@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kassanazorat_postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kassanazorat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_pg_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-kassanazorat}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kassanazorat}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: kassanazorat_backend
+    env_file:
+      - .env.example
+    environment:
+      APP_MODE: ${APP_MODE:-demo}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kassanazorat}:${POSTGRES_PASSWORD:-change_pg_pass}@postgres:5432/${POSTGRES_DB:-kassanazorat}
+    ports:
+      - "8000:8000"
+    volumes:
+      - app_data:/app/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: >
+      sh -c "python3 -m backend.seed && python3 -m uvicorn backend.main:app --host 0.0.0.0 --port 8000"
+
+  edge-simulator:
+    build:
+      context: .
+      dockerfile: edge/Dockerfile
+    container_name: kassanazorat_edge_sim
+    environment:
+      EDGE_BACKEND_URL: http://backend:8000
+      EDGE_DEVICE_ID: ${EDGE_DEVICE_ID:-edge-tashkent-01}
+      EDGE_DEVICE_SECRET: ${EDGE_SECRET_1:-dev-secret-kassa-1}
+    depends_on:
+      backend:
+        condition: service_healthy
+    command: ["python3", "-m", "edge.simulator", "--config", "edge/config.example.yaml", "--interval", "8"]
+
+volumes:
+  pg_data:
+  app_data:

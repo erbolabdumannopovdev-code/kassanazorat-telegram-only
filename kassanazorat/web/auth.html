@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KassaNazorat — Kirish va Hisob</title>
+  <link rel="stylesheet" href="/static/tokens.css" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <style>
+    .auth-shell{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--bg,#F4F6FA);color:var(--text,#0F172A)}
+    .auth-brand{background:linear-gradient(155deg,#0F172A 0%,#134E4A 100%);color:#F8FAFC;padding:48px;display:flex;flex-direction:column;justify-content:space-between}
+    .auth-main{padding:36px 24px;display:flex;align-items:center;justify-content:center}
+    .auth-card{width:100%;max-width:460px;background:var(--surface,#fff);border:1px solid var(--border,#E2E8F0);border-radius:16px;padding:28px;box-shadow:0 12px 32px rgba(15,23,42,.06)}
+    .auth-field{margin-bottom:14px}
+    .auth-field label{display:block;font-weight:600;margin-bottom:6px;font-size:14px}
+    .auth-field input,.auth-field select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border,#CBD5E1);font-size:15px;box-sizing:border-box;background:var(--bg,#fff);color:var(--text,#0F172A)}
+    .pw-wrap{position:relative;display:flex;align-items:center}
+    .pw-toggle{position:absolute;right:10px;background:none;border:none;cursor:pointer;font-size:13px;color:#0F766E;font-weight:600}
+    .btn-primary-lg{width:100%;padding:14px;border-radius:10px;border:none;background:#0F766E;color:#fff;font-weight:700;font-size:16px;cursor:pointer;margin-top:6px}
+    .btn-secondary-lg{width:100%;padding:12px;border-radius:10px;border:1px solid #CBD5E1;background:transparent;color:inherit;font-weight:600;font-size:15px;cursor:pointer;margin-top:8px}
+    .strength-bar{height:6px;border-radius:4px;background:#E2E8F0;margin-top:6px;overflow:hidden}
+    .strength-fill{height:100%;width:0%;transition:width .2s}
+    .alert-box{padding:12px;border-radius:10px;margin-bottom:14px;font-size:14px;display:none}
+    .alert-err{background:#FEE2E2;color:#991B1B;border:1px solid #FCA5A5}
+    .alert-ok{background:#DCFCE7;color:#166534;border:1px solid #86EFAC}
+    .alert-warn{background:#FEF3C7;color:#92400E;border:1px solid #FCD34D}
+    .social-placeholder{border:1px dashed rgba(248,250,252,.35);border-radius:12px;padding:16px;font-size:13px;color:#CBD5E1}
+    .top-controls{display:flex;gap:8px;justify-content:flex-end;margin-bottom:14px}
+    .nav-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+    .nav-links a{color:#0F766E;text-decoration:none;font-weight:600}
+    @media(max-width:900px){.auth-shell{grid-template-columns:1fr}.auth-brand{padding:28px}}
+  </style>
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-brand">
+      <div>
+        <h1 style="font-size:28px;margin:0 0 10px">KassaNazorat</h1>
+        <p id="brand-tagline" style="font-size:16px;line-height:1.5;color:#CBD5E1">
+          Do'kon, minimarket va dorixonalar uchun Edge-AI kassa nazorati va navbat boshqaruvi. Signal isbot emas — yakuniy qarorni doimo egasi chiqaradi.
+        </p>
+        <ul style="margin-top:20px;line-height:1.8;color:#E2E8F0;padding-left:18px">
+          <li>Mavjud IP-kamera va POS ustida ishlaydi</li>
+          <li>Doimiy video bulutga yuklanmaydi, nutq yozilmaydi</li>
+          <li>Telegram orqali bir martalik kod bilan tez tasdiqlash</li>
+        </ul>
+      </div>
+      <div class="social-placeholder">
+        <strong>Ijtimoiy dalil (pilot natijalari uchun bo'sh joy):</strong><br/>
+        Real do'kon aniqligi pilot jarayonida o'lchanadi (`docs/accuracy.md`). Soxta mijoz yoki sharh qo'yilmaydi.
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="top-controls">
+          <select id="auth-lang" aria-label="Til">
+            <option value="uz">O'zbek</option>
+            <option value="ru">Русский</option>
+            <option value="en">English</option>
+          </select>
+          <button type="button" id="auth-theme-btn" style="padding:6px 10px;border-radius:8px;border:1px solid #CBD5E1;background:transparent;cursor:pointer">🌓</button>
+        </div>
+
+        <div id="wakeup-banner" class="alert-box alert-warn" role="status" aria-live="polite">
+          Server uyg'onmoqda (bepul tarif ~30–60 soniya), iltimos kuting...
+        </div>
+        <div id="auth-alert" class="alert-box" role="alert" aria-live="polite"></div>
+
+        <div id="auth-view"></div>
+      </div>
+    </main>
+  </div>
+  <script src="/static/auth.js"></script>
+</body>
+</html>

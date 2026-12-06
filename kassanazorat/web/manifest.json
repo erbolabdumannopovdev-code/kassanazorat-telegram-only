@@ -1,0 +1,16 @@
+{
+  "name": "KassaNazorat — Kassa Xavfsizligi",
+  "short_name": "KassaNazorat",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0F172A",
+  "description": "O'zbekiston do'kon va dorixonalari uchun Edge-AI kassa xavfsizligi va navbat nazorati",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Cpath d='M32 10L50 18V32C50 43 42 51 32 54C22 51 14 43 14 32V18L32 10Z' fill='none' stroke='%2322C55E' stroke-width='4'/%3E%3Ccircle cx='32' cy='31' r='6' fill='%23EF4444'/%3E%3C/svg%3E",
+      "sizes": "64x64",
+      "type": "image/svg+xml"
+    }
+  ]
+}

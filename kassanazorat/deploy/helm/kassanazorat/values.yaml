@@ -1,0 +1,13 @@
+replicaCount: 2
+image:
+  repository: kassanazorat/backend
+  tag: "2.0.0"
+service:
+  type: ClusterIP
+  port: 8000
+dataLocalization:
+  region: "uz-tashkent"
+  retentionDays: 30
+postgres:
+  enabled: true
+  storageSize: "20Gi"

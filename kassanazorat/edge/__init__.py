@@ -1,0 +1,1 @@
+"""KassaNazorat Edge AI moduli."""

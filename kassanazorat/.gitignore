@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+data/
+__pycache__/
+*.pyc
+.venv-edge/
+node_modules/
+artifacts/

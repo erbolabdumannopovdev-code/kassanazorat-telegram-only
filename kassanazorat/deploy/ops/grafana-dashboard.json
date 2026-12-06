@@ -1,0 +1,8 @@
+{
+  "title": "KassaNazorat Observability",
+  "panels": [
+    { "title": "HTTP Requests Total", "type": "stat", "targets": [{ "expr": "http_requests_total" }] },
+    { "title": "Ingested Events", "type": "graph", "targets": [{ "expr": "rate(events_ingested_total[1m])" }] },
+    { "title": "Auth & Replay Rejections", "type": "graph", "targets": [{ "expr": "auth_failures_total + auth_replay_rejected_total" }] }
+  ]
+}

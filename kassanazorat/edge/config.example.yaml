@@ -1,0 +1,49 @@
+device:
+  device_id: "edge-tashkent-01"
+  store_id: "store-chilonzor-01"
+  register_id: "kassa-1"
+  # device_secret env orqali beriladi: EDGE_DEVICE_SECRET
+
+camera:
+  # RTSP URL, USB indeks ("0") yoki video fayl yo'li
+  source: "0"
+  fps: 15.0
+  width: 640
+  height: 360
+
+zones:
+  # Yashil zona (skaner) poligoni [x, y]
+  green_polygon:
+    - [140, 120]
+    - [300, 120]
+    - [300, 260]
+    - [140, 260]
+  # Qizil zona (paket) poligoni [x, y]
+  red_polygon:
+    - [360, 120]
+    - [540, 120]
+    - [540, 280]
+    - [360, 280]
+
+detection:
+  onnx_model_path: ""
+  confidence_threshold: 0.55
+  queue_threshold: 5
+  scan_window_seconds: 3.0
+  debounce_seconds: 2.5
+  motion_min_area: 450
+  darkness_luma_threshold: 25.0
+  min_fps_ratio: 0.6
+  heartbeat_interval_seconds: 60.0
+
+privacy:
+  # Default: o'chiq (diskka video yozilmaydi, rasm yuborilmaydi)
+  send_thumbnail: false
+  blur_faces: true
+
+backend:
+  url: "http://127.0.0.1:8000"
+  ingest_path: "/ingest/events"
+  config_sync_path: "/api/v1/registers"
+  timeout_seconds: 5.0
+  offline_db_path: "data/edge_queue.db"

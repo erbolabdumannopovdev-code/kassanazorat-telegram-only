@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  postgres-onprem:
+    image: postgres:16-alpine
+    container_name: kassanazorat_onprem_db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kassanazorat}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_onprem_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-kassanazorat}
+    volumes:
+      - onprem_pg:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  backend-onprem:
+    build:
+      context: ../..
+      dockerfile: backend/Dockerfile
+    container_name: kassanazorat_onprem_api
+    env_file:
+      - ../../.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-kassanazorat}:${POSTGRES_PASSWORD:-change_onprem_pass}@postgres-onprem:5432/${POSTGRES_DB:-kassanazorat}
+    ports:
+      - "8000:8000"
+    depends_on:
+      - postgres-onprem
+    restart: unless-stopped
+
+volumes:
+  onprem_pg:

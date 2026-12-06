@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "KassaNazorat Open API v2",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": { "method": "GET", "url": "{{base_url}}/health" }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/api/v2/auth/login",
+        "body": { "mode": "raw", "raw": "{\"email\":\"owner@kassanazorat.uz\",\"password\":\"{{demo_password}}\"}" }
+      }
+    },
+    {
+      "name": "List Events",
+      "request": { "method": "GET", "url": "{{base_url}}/api/v2/events?limit=20" }
+    }
+  ]
+}
